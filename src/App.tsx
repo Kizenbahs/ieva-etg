@@ -620,38 +620,17 @@ export default function App() {
                 <Heart className="w-5 h-5 fill-red-500 text-red-500 animate-pulse" />
               </span>
 
-              <div
-                aria-label="Atskaites taimeris līdz 2027. gada 12. janvārim plkst. 13:30"
-                className="flex items-center gap-2 sm:gap-3 px-4 py-2 rounded-2xl bg-[#FAF7F0]/90 dark:bg-[#141A16]/90 border border-[#E2DDD0] dark:border-[#233227] shadow-sm text-stone-700 dark:text-stone-300"
-              >
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
-                    {countdownDays}
-                  </span>
-                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">d</span>
-                </div>
-                <span className="text-stone-300 dark:text-stone-700">:</span>
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
-                    {String(countdownHours).padStart(2, "0")}
-                  </span>
-                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">st</span>
-                </div>
-                <span className="text-stone-300 dark:text-stone-700">:</span>
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
-                    {String(countdownMinutes).padStart(2, "0")}
-                  </span>
-                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">min</span>
-                </div>
-                <span className="text-stone-300 dark:text-stone-700">:</span>
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
-                    {String(countdownSeconds).padStart(2, "0")}
-                  </span>
-                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">sek</span>
-                </div>
-              </div>
+            <span
+              aria-label="Atskaites taimeris līdz 2027. gada 12. janvārim plkst. 13:30"
+              className="text-2xl font-bold font-handwritten text-[#467C32] dark:text-[#88D462] bg-[#467C32]/10 dark:bg-[#88D462]/10 px-6 py-2 rounded-full flex items-center gap-3 border border-[#467C32]/20 dark:border-[#88D462]/20 shadow-sm tabular-nums"
+            >
+              <span>
+                {countdownDays} <span className="text-black dark:text-white">d</span>{" "}
+                {String(countdownHours).padStart(2, "0")} <span className="text-black dark:text-white">st</span>{" "}
+                {String(countdownMinutes).padStart(2, "0")} <span className="text-black dark:text-white">min</span>{" "}
+                {String(countdownSeconds).padStart(2, "0")} <span className="text-black dark:text-white">sek</span>
+              </span>
+            </span>
             </div>
         </header>
 
