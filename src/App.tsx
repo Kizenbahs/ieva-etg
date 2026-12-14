@@ -1,15 +1,15 @@
 import React, { useState, useEffect, ReactNode, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  Sun, 
-  Moon, 
-  RefreshCw, 
-  Heart, 
-  BookOpen, 
-  Calendar, 
-  Clock, 
-  X, 
-  Sparkles, 
+import {
+  Sun,
+  Moon,
+  RefreshCw,
+  Heart,
+  BookOpen,
+  Calendar,
+  Clock,
+  X,
+  Sparkles,
   ArrowUpRight
 } from "lucide-react";
 
@@ -123,9 +123,8 @@ const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock, darkMode, setDa
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className={`w-full max-w-[290px] sm:max-w-sm relative p-[2px] rounded-3xl overflow-hidden shadow-2xl z-10 bg-[#E2DDD0] dark:bg-[#233227] ${
-          shake ? "animate-bounce" : ""
-        }`}
+        className={`w-full max-w-[290px] sm:max-w-sm relative p-[2px] rounded-3xl overflow-hidden shadow-2xl z-10 bg-[#E2DDD0] dark:bg-[#233227] ${shake ? "animate-bounce" : ""
+          }`}
       >
         {/* Animated Running Tail Border */}
         <div className="absolute inset-[-150%] animate-border-spin bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,transparent_250deg,rgba(70,124,50,0.2)_280deg,#467C32_320deg,#88D462_350deg,#dcfce7_360deg)] dark:bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,transparent_240deg,rgba(136,212,98,0.25)_275deg,#467C32_315deg,#88D462_350deg,#ffffff_360deg)] pointer-events-none" />
@@ -148,13 +147,12 @@ const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock, darkMode, setDa
                       : "transparent",
                   }}
                   transition={{ duration: 0.15 }}
-                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 transition-colors duration-200 ${
-                    errorMsg
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 transition-colors duration-200 ${errorMsg
                       ? "border-red-500"
                       : isFilled
-                      ? "border-[#467C32] dark:border-[#88D462] dark:bg-[#88D462]"
-                      : "border-stone-400 dark:border-stone-600"
-                  }`}
+                        ? "border-[#467C32] dark:border-[#88D462] dark:bg-[#88D462]"
+                        : "border-stone-400 dark:border-stone-600"
+                    }`}
                 />
               );
             })}
@@ -238,6 +236,8 @@ const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock, darkMode, setDa
 
 const START_DATE_STR = "2025-11-10T00:00:00";
 const START_DATE = new Date(START_DATE_STR);
+const TARGET_DATE_STR = "2027-01-12T13:30:00";
+const TARGET_DATE = new Date(TARGET_DATE_STR);
 
 interface CalendarEventType {
   date: string;
@@ -270,16 +270,16 @@ const isSafeUrl = (url: string): boolean => {
 const isImageURL = (url: string): boolean => {
   if (!isSafeUrl(url)) return false;
   const cleanUrl = url.toLowerCase().split('?')[0];
-  const isDirectImage = cleanUrl.endsWith('.jpg') || 
-                        cleanUrl.endsWith('.jpeg') || 
-                        cleanUrl.endsWith('.png') || 
-                        cleanUrl.endsWith('.webp') || 
-                        cleanUrl.endsWith('.gif') || 
-                        cleanUrl.endsWith('.svg');
-                        
-  const isGoogleDrive = url.includes('drive.google.com/file/d/') || 
-                        url.includes('drive.google.com/open?id=');
-  
+  const isDirectImage = cleanUrl.endsWith('.jpg') ||
+    cleanUrl.endsWith('.jpeg') ||
+    cleanUrl.endsWith('.png') ||
+    cleanUrl.endsWith('.webp') ||
+    cleanUrl.endsWith('.gif') ||
+    cleanUrl.endsWith('.svg');
+
+  const isGoogleDrive = url.includes('drive.google.com/file/d/') ||
+    url.includes('drive.google.com/open?id=');
+
   return isDirectImage || isGoogleDrive;
 };
 
@@ -453,7 +453,7 @@ export default function App() {
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
   const [calendarEvents, setCalendarEvents] = useState<CalendarEventType[]>([]);
   const [loadingCalendar, setLoadingCalendar] = useState<boolean>(true);
-  
+
   // Magazine UI State
   const [selectedPost, setSelectedPost] = useState<CalendarEventType | null>(null);
   const [likedPosts, setLikedPosts] = useState<Record<number, boolean>>({});
@@ -466,13 +466,13 @@ export default function App() {
       month: "long",
       day: "numeric"
     }).format(currentTime);
-    
+
     const timeStr = currentTime.toLocaleTimeString("lv-LV", {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit"
     });
-    
+
     return `${dateStr.charAt(0).toUpperCase()}${dateStr.slice(1)} • ${timeStr}`;
   }, [currentTime]);
 
@@ -543,6 +543,12 @@ export default function App() {
   const diffMs = currentTime.getTime() - START_DATE.getTime();
   const totalDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
 
+  const remainingMs = Math.max(0, TARGET_DATE.getTime() - currentTime.getTime());
+  const countdownDays = Math.floor(remainingMs / (1000 * 60 * 60 * 24));
+  const countdownHours = Math.floor((remainingMs / (1000 * 60 * 60)) % 24);
+  const countdownMinutes = Math.floor((remainingMs / (1000 * 60)) % 60);
+  const countdownSeconds = Math.floor((remainingMs / 1000) % 60);
+
   const toggleLike = (index: number, e: React.MouseEvent) => {
     e.stopPropagation();
     setLikedPosts((prev) => ({ ...prev, [index]: !prev[index] }));
@@ -570,7 +576,7 @@ export default function App() {
       </div>
 
       <div className="w-full max-w-[1240px] px-4 sm:px-6 lg:px-8 z-10 flex flex-col">
-        
+
         {/* Top Editorial Header */}
         <header className="w-full pt-4 pb-0 flex flex-col gap-2 select-none relative">
           {/* Controls in top right corner: Lock and Dark/Light Mode */}
@@ -588,7 +594,7 @@ export default function App() {
 
           {/* Centered Editorial Masthead */}
           <div className="flex flex-col items-center justify-center py-6 sm:py-8 text-center">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
@@ -598,7 +604,7 @@ export default function App() {
                 <span className="text-[#467C32] dark:text-[#88D462] transition-colors duration-500">GI</span>
                 <span className="text-stone-900 dark:text-stone-50 transition-colors duration-500">žurnāls</span>
               </h1>
-              
+
               <div className="mt-2 sm:mt-3 w-full max-w-xl flex items-center justify-center relative">
                 <p className="text-stone-600 dark:text-stone-400 font-handwritten text-2xl sm:text-3xl tracking-wide px-4">
                   Ieraksti, notikumi, {calendarEvents.length > 0 ? `${calendarEvents.length} ` : ""}pārdomas
@@ -609,16 +615,50 @@ export default function App() {
 
           {/* Utility Top Bar (now under Tagline) */}
           <div className="w-full flex items-center justify-center pt-2 pb-6">
-            <span className="text-2xl font-bold font-handwritten text-[#467C32] dark:text-[#88D462] bg-[#467C32]/10 dark:bg-[#88D462]/10 px-6 py-2 rounded-full flex items-center gap-3 border border-[#467C32]/20 dark:border-[#88D462]/20 shadow-sm">
-              {totalDays} dienas
-              <Heart className="w-5 h-5 fill-red-500 text-red-500 animate-pulse" />
-            </span>
-          </div>
+            <div className="w-full flex flex-col items-center justify-center gap-3 pt-2 pb-6">
+              <span className="text-2xl font-bold font-handwritten text-[#467C32] dark:text-[#88D462] bg-[#467C32]/10 dark:bg-[#88D462]/10 px-6 py-2 rounded-full flex items-center gap-3 border border-[#467C32]/20 dark:border-[#88D462]/20 shadow-sm">
+                {totalDays} dienas
+                <Heart className="w-5 h-5 fill-red-500 text-red-500 animate-pulse" />
+              </span>
+
+              <div
+                aria-label="Atskaites taimeris līdz 2027. gada 12. janvārim plkst. 13:30"
+                className="flex items-center gap-2 sm:gap-3 px-4 py-2 rounded-2xl bg-[#FAF7F0]/90 dark:bg-[#141A16]/90 border border-[#E2DDD0] dark:border-[#233227] shadow-sm text-stone-700 dark:text-stone-300"
+              >
+                <div className="flex items-baseline gap-1">
+                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
+                    {countdownDays}
+                  </span>
+                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">d</span>
+                </div>
+                <span className="text-stone-300 dark:text-stone-700">:</span>
+                <div className="flex items-baseline gap-1">
+                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
+                    {String(countdownHours).padStart(2, "0")}
+                  </span>
+                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">st</span>
+                </div>
+                <span className="text-stone-300 dark:text-stone-700">:</span>
+                <div className="flex items-baseline gap-1">
+                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
+                    {String(countdownMinutes).padStart(2, "0")}
+                  </span>
+                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">min</span>
+                </div>
+                <span className="text-stone-300 dark:text-stone-700">:</span>
+                <div className="flex items-baseline gap-1">
+                  <span className="font-mono font-bold text-base sm:text-lg text-[#467C32] dark:text-[#88D462]">
+                    {String(countdownSeconds).padStart(2, "0")}
+                  </span>
+                  <span className="text-[11px] font-mono uppercase text-stone-500 dark:text-stone-400">sek</span>
+                </div>
+              </div>
+            </div>
         </header>
 
         {/* Main Content Area */}
         <main className="mt-2 flex flex-col gap-10">
-          
+
           {loadingCalendar ? (
             <div className="w-full min-h-[400px] rounded-3xl border border-[#E2DDD0] dark:border-stone-800 bg-white/60 dark:bg-[#141A16]/60 flex flex-col items-center justify-center p-12 text-center">
               <RefreshCw className="w-8 h-8 animate-spin text-[#467C32] dark:text-[#88D462] mb-4" />
@@ -701,90 +741,88 @@ export default function App() {
                   </div>
                 ) : (
                   <div className="w-full gap-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                  {calendarEvents.map((event, idx) => {
-                    const globalIndex = idx;
-                    const isFeaturedOnDesktop = idx === 0;
-                    return (
-                      <motion.article
-                        key={idx}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.1 }}
-                        transition={{ duration: 0.6, delay: (idx % 6) * 0.05 }}
-                        onClick={() => setSelectedPost(event)}
-                        className={`group cursor-pointer rounded-3xl p-6 sm:p-8 bg-[#FAF7F0] dark:bg-[#141A16]/90 border border-[#E2DDD0] dark:border-[#233227] shadow-sm hover:shadow-xl dark:hover:border-[#88D462]/40 transition-all duration-400 ${
-                          isFeaturedOnDesktop ? "md:hidden " : ""
-                        }flex flex-col justify-between`}
-                      >
-                        {/* Image inside Grid Card */}
-                        {event.imageUrl && (
-                          <div className="w-full overflow-hidden rounded-2xl bg-stone-200/50 dark:bg-stone-800 mb-6 aspect-[16/10]">
-                            <img
-                              src={getDirectImageURL(event.imageUrl)}
-                              alt={event.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                            />
-                          </div>
-                        )}
+                    {calendarEvents.map((event, idx) => {
+                      const globalIndex = idx;
+                      const isFeaturedOnDesktop = idx === 0;
+                      return (
+                        <motion.article
+                          key={idx}
+                          initial={{ opacity: 0, y: 20 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.1 }}
+                          transition={{ duration: 0.6, delay: (idx % 6) * 0.05 }}
+                          onClick={() => setSelectedPost(event)}
+                          className={`group cursor-pointer rounded-3xl p-6 sm:p-8 bg-[#FAF7F0] dark:bg-[#141A16]/90 border border-[#E2DDD0] dark:border-[#233227] shadow-sm hover:shadow-xl dark:hover:border-[#88D462]/40 transition-all duration-400 ${isFeaturedOnDesktop ? "md:hidden " : ""
+                            }flex flex-col justify-between`}
+                        >
+                          {/* Image inside Grid Card */}
+                          {event.imageUrl && (
+                            <div className="w-full overflow-hidden rounded-2xl bg-stone-200/50 dark:bg-stone-800 mb-6 aspect-[16/10]">
+                              <img
+                                src={getDirectImageURL(event.imageUrl)}
+                                alt={event.title}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                              />
+                            </div>
+                          )}
 
-                        <div className="flex-1 flex flex-col justify-between">
-                          <div>
-                            {/* Metadata Header */}
-                            <div className="flex items-center justify-between text-xs font-mono text-stone-400 mb-3">
-                              <span className="text-[#467C32] dark:text-[#88D462] font-semibold tracking-wider uppercase">
-                                #{String(globalIndex + 1).padStart(2, '0')}
+                          <div className="flex-1 flex flex-col justify-between">
+                            <div>
+                              {/* Metadata Header */}
+                              <div className="flex items-center justify-between text-xs font-mono text-stone-400 mb-3">
+                                <span className="text-[#467C32] dark:text-[#88D462] font-semibold tracking-wider uppercase">
+                                  #{String(globalIndex + 1).padStart(2, '0')}
+                                </span>
+                                <div className="flex items-center gap-2">
+                                  <Calendar className="w-3 h-3 text-stone-400" />
+                                  <span>{event.date}</span>
+                                </div>
+                              </div>
+
+                              {/* Card Title */}
+                              <h4 className="font-serif font-semibold text-stone-900 dark:text-stone-100 leading-[1.2] mb-3.5 group-hover:text-[#467C32] dark:group-hover:text-[#88D462] transition-colors text-[1.95rem] sm:text-2xl">
+                                {event.title}
+                              </h4>
+
+                              {/* Excerpt */}
+                              {event.description && (
+                                <div className="text-stone-600 dark:text-stone-300 text-[1.1rem] sm:text-sm leading-relaxed font-sans line-clamp-4 sm:line-clamp-3 mb-6">
+                                  {renderFormattedText(event.description)}
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Footer action bar */}
+                            <div className="pt-4 border-t border-[#E8E3D5] dark:border-[#1F2B23] flex items-center justify-between text-sm sm:text-xs">
+                              <span className="font-semibold text-stone-900 dark:text-stone-200 group-hover:text-[#467C32] dark:group-hover:text-[#88D462] flex items-center gap-1 transition-colors">
+                                <span>Atvērt</span>
+                                <ArrowUpRight className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                               </span>
+
                               <div className="flex items-center gap-2">
-                                <Calendar className="w-3 h-3 text-stone-400" />
-                                <span>{event.date}</span>
+                                <button
+                                  onClick={(e) => toggleLike(globalIndex, e)}
+                                  className="p-1.5 rounded-full hover:bg-stone-200/60 dark:hover:bg-stone-800 text-stone-400 transition-colors"
+                                  title="Patīk"
+                                >
+                                  <Heart
+                                    className={`w-3.5 h-3.5 ${likedPosts[globalIndex]
+                                        ? "fill-red-500 text-red-500"
+                                        : "hover:text-red-500"
+                                      }`}
+                                  />
+                                </button>
                               </div>
                             </div>
-
-                            {/* Card Title */}
-                            <h4 className="font-serif font-semibold text-stone-900 dark:text-stone-100 leading-[1.2] mb-3.5 group-hover:text-[#467C32] dark:group-hover:text-[#88D462] transition-colors text-[1.95rem] sm:text-2xl">
-                              {event.title}
-                            </h4>
-
-                            {/* Excerpt */}
-                            {event.description && (
-                              <div className="text-stone-600 dark:text-stone-300 text-[1.1rem] sm:text-sm leading-relaxed font-sans line-clamp-4 sm:line-clamp-3 mb-6">
-                                {renderFormattedText(event.description)}
-                              </div>
-                            )}
                           </div>
-
-                          {/* Footer action bar */}
-                          <div className="pt-4 border-t border-[#E8E3D5] dark:border-[#1F2B23] flex items-center justify-between text-sm sm:text-xs">
-                            <span className="font-semibold text-stone-900 dark:text-stone-200 group-hover:text-[#467C32] dark:group-hover:text-[#88D462] flex items-center gap-1 transition-colors">
-                              <span>Atvērt</span>
-                              <ArrowUpRight className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-                            </span>
-
-                            <div className="flex items-center gap-2">
-                              <button
-                                onClick={(e) => toggleLike(globalIndex, e)}
-                                className="p-1.5 rounded-full hover:bg-stone-200/60 dark:hover:bg-stone-800 text-stone-400 transition-colors"
-                                title="Patīk"
-                              >
-                                <Heart
-                                  className={`w-3.5 h-3.5 ${
-                                    likedPosts[globalIndex]
-                                      ? "fill-red-500 text-red-500"
-                                      : "hover:text-red-500"
-                                  }`}
-                                />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </motion.article>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          </>
-        )}
+                        </motion.article>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            </>
+          )}
         </main>
 
         {/* Editorial Footer */}
@@ -860,4 +898,4 @@ export default function App() {
       </AnimatePresence>
     </div>
   );
-}
+}
