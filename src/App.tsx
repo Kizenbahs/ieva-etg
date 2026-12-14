@@ -614,8 +614,7 @@ export default function App() {
           </div>
 
           {/* Utility Top Bar (now under Tagline) */}
-          <div className="w-full flex items-center justify-center pt-2 pb-6">
-            <div className="w-full flex flex-col items-center justify-center gap-3 pt-2 pb-6">
+          <div className="w-full flex flex-col items-center justify-center gap-3 pt-2 pb-6">
               <span className="text-2xl font-bold font-handwritten text-[#467C32] dark:text-[#88D462] bg-[#467C32]/10 dark:bg-[#88D462]/10 px-6 py-2 rounded-full flex items-center gap-3 border border-[#467C32]/20 dark:border-[#88D462]/20 shadow-sm">
                 {totalDays} dienas
                 <Heart className="w-5 h-5 fill-red-500 text-red-500 animate-pulse" />
