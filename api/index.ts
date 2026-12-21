@@ -292,12 +292,9 @@ function parseICS(icsString: string) {
   return events;
 }
 
-app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
-  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-  const calendarId = process.env.GOOGLE_CALENDAR_ID;
-  const apiKey = process.env.GOOGLE_API_KEY;
-
+async function fetchCalendarEvents(calendarId: string | undefined, apiKey: string | undefined, isThoughts: boolean) {
   if (!calendarId) {
+    if (isThoughts) return [];
     const fallback = [
       {
         date: "01.06.2026",
@@ -305,7 +302,7 @@ app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
         description: "Šodien viss sākās. Katrs solis, lai cik mazs, ved mūs tuvāk mērķim. Šis ir pirmais ieraksts ceļojumā, kas mainīs visu."
       }
     ];
-    return res.json(fallback.filter(event => !isFutureEvent(event.date)));
+    return fallback.filter(event => !isFutureEvent(event.date));
   }
 
   try {
@@ -382,8 +379,7 @@ app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
         }
       });
 
-      const filteredEvents = events.filter((event: any) => !isFutureEvent(event.date));
-      return res.json(filteredEvents);
+      return events.filter((event: any) => !isFutureEvent(event.date));
     } else {
       const url = `https://calendar.google.com/calendar/ical/${encodeURIComponent(calendarId)}/public/basic.ics?t=${Date.now()}`;
       const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
@@ -392,11 +388,11 @@ app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
       }
       const icsText = await response.text();
       const events = parseICS(icsText);
-      const filteredEvents = events.filter((event: any) => !isFutureEvent(event.date));
-      return res.json(filteredEvents);
+      return events.filter((event: any) => !isFutureEvent(event.date));
     }
   } catch (error) {
     console.error("Kļūda iegūstot kalendāra datus:", error);
+    if (isThoughts) return [];
     const fallback = [
       {
         date: "01.06.2026",
@@ -404,8 +400,20 @@ app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
         description: "Šodien viss sākās. Katrs solis, lai cik mazs, ved mūs tuvāk mērķim. Šis ir pirmais ieraksts ceļojumā, kas mainīs visu. (Kļūda ielādējot Google kalendāru)"
       }
     ];
-    return res.json(fallback.filter(event => !isFutureEvent(event.date)));
+    return fallback.filter(event => !isFutureEvent(event.date));
   }
+}
+
+app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
+  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+  const isThoughts = req.query.type === "thoughts";
+  const calendarId = isThoughts
+    ? process.env.GOOGLE_THOUGHTS_CALENDAR_ID
+    : process.env.GOOGLE_CALENDAR_ID;
+  const apiKey = process.env.GOOGLE_API_KEY;
+
+  const events = await fetchCalendarEvents(calendarId, apiKey, isThoughts);
+  return res.json(events);
 });
 
 // Serve static files in production
