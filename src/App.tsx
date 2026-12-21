@@ -574,7 +574,7 @@ export default function App() {
               transition={{ duration: 0.8 }}
               className="flex flex-col items-center relative"
             >
-              <h1 className="font-handwritten text-7xl md:text-[4rem] lg:text-[4.75rem] font-semibold leading-none select-none tracking-tight">
+              <h1 className="font-handwritten text-[3.375rem] md:text-[3rem] lg:text-[3.5625rem] font-semibold leading-none select-none tracking-tight">
                 <span className="text-[#467C32]">GI</span>
                 <span className="text-stone-900">žurnāls</span>
               </h1>
