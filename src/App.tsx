@@ -645,7 +645,7 @@ export default function App() {
                           {featuredEvent.title}
                         </h2>
 
-                        <div className="text-stone-700 text-base sm:text-lg leading-relaxed font-sans line-clamp-4">
+                        <div className="text-stone-700 text-base sm:text-lg leading-relaxed font-sans">
                           {renderFormattedText(featuredEvent.description)}
                         </div>
                       </div>
@@ -738,7 +738,7 @@ export default function App() {
 
                               {/* Excerpt */}
                               {event.description && (
-                                <div className="text-stone-600 text-[1.1rem] sm:text-sm leading-relaxed font-sans line-clamp-4 sm:line-clamp-3 mb-6">
+                                <div className="text-stone-600 text-[1.1rem] sm:text-sm leading-relaxed font-sans mb-6">
                                   {renderFormattedText(event.description)}
                                 </div>
                               )}
