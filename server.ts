@@ -407,13 +407,17 @@ async function fetchCalendarEvents(calendarId: string | undefined, apiKey: strin
 
 app.get("/api/calendar", requireAuth, calendarLimiter, async (req, res) => {
   res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-  const isThoughts = req.query.type === "thoughts";
-  const calendarId = isThoughts
-    ? process.env.GOOGLE_THOUGHTS_CALENDAR_ID
-    : process.env.GOOGLE_CALENDAR_ID;
+  const type = req.query.type;
+  const isSecondary = type === "thoughts" || type === "recipes";
+  const calendarId =
+    type === "thoughts"
+      ? process.env.GOOGLE_THOUGHTS_CALENDAR_ID
+      : type === "recipes"
+        ? process.env.GOOGLE_RECIPES_CALENDAR_ID
+        : process.env.GOOGLE_CALENDAR_ID;
   const apiKey = process.env.GOOGLE_API_KEY;
 
-  const events = await fetchCalendarEvents(calendarId, apiKey, isThoughts);
+  const events = await fetchCalendarEvents(calendarId, apiKey, isSecondary);
   return res.json(events);
 });
 

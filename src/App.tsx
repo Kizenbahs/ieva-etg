@@ -432,7 +432,7 @@ export default function App() {
   // Magazine UI State
   const [selectedPost, setSelectedPost] = useState<CalendarEventType | null>(null);
   const [likedPosts, setLikedPosts] = useState<Record<number, boolean>>({});
-  const [activeTab, setActiveTab] = useState<"ieraksti" | "dienas-doma">("ieraksti");
+  const [activeTab, setActiveTab] = useState<"ieraksti" | "dienas-doma" | "receptes">("ieraksti");
 
 
   const formattedDate = useMemo(() => {
@@ -452,12 +452,12 @@ export default function App() {
     return `${dateStr.charAt(0).toUpperCase()}${dateStr.slice(1)} • ${timeStr}`;
   }, [currentTime]);
 
-  const fetchCalendar = async (token?: string, tab: "ieraksti" | "dienas-doma" = activeTab) => {
+  const fetchCalendar = async (token?: string, tab: "ieraksti" | "dienas-doma" | "receptes" = activeTab) => {
     const activeToken = token ?? authToken;
     if (!activeToken) return;
     setLoadingCalendar(true);
-    const isThoughts = tab === "dienas-doma";
-    const fallbackEvents: CalendarEventType[] = isThoughts
+    const isSecondary = tab === "dienas-doma" || tab === "receptes";
+    const fallbackEvents: CalendarEventType[] = isSecondary
       ? []
       : [
           {
@@ -467,7 +467,12 @@ export default function App() {
           }
         ];
     try {
-      const endpoint = isThoughts ? "/api/calendar?type=thoughts" : "/api/calendar";
+      const endpoint =
+        tab === "dienas-doma"
+          ? "/api/calendar?type=thoughts"
+          : tab === "receptes"
+            ? "/api/calendar?type=recipes"
+            : "/api/calendar";
       const res = await fetch(endpoint, {
         headers: {
           "Authorization": `Bearer ${activeToken}`
@@ -567,6 +572,18 @@ export default function App() {
               >
                 Dienas domas
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("receptes")}
+                aria-current={activeTab === "receptes" ? "page" : undefined}
+                className={`px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                  activeTab === "receptes"
+                    ? "bg-[#467C32] text-white shadow-sm"
+                    : "text-stone-600 hover:text-stone-900 hover:bg-stone-200/50"
+                }`}
+              >
+                Receptes
+              </button>
             </div>
           </nav>
 
@@ -585,7 +602,11 @@ export default function App() {
 
               <div className="mt-2 sm:mt-3 w-full max-w-xl flex items-center justify-center relative">
                 <p className="text-stone-600 font-handwritten text-2xl sm:text-3xl tracking-wide px-4">
-                  Ieraksti, notikumi, {calendarEvents.length > 0 ? `${calendarEvents.length} ` : ""}pārdomas
+                  {activeTab === "dienas-doma"
+                    ? `${calendarEvents.length > 0 ? `${calendarEvents.length} ` : ""}pārdomas`
+                    : activeTab === "receptes"
+                      ? `${calendarEvents.length > 0 ? `${calendarEvents.length} ` : ""}receptes`
+                      : `Ieraksti, notikumi, ${calendarEvents.length > 0 ? `${calendarEvents.length} ` : ""}pārdomas`}
                 </p>
               </div>
             </motion.div>
