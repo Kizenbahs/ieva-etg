@@ -98,6 +98,10 @@ const PinLockScreen: React.FC<PinLockScreenProps> = ({ onUnlock }) => {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#F4F0E6] text-stone-900 p-4 relative overflow-hidden select-none">
+      <div className="text-5xl sm:text-6xl mb-4 sm:mb-5 leading-none z-10" aria-hidden="true">
+        😻
+      </div>
+
       {/* Lock Box with Running Tail Border */}
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
